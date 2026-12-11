@@ -113,7 +113,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 children: [
                   TextButton(
                     onPressed: _finish,
-                    child: const Text('Skip'),
+                    child: const Text('Omitir'),
                   ),
                   const Spacer(),
                   FilledButton(
@@ -127,7 +127,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         );
                       }
                     },
-                    child: Text(_page >= _slides.length - 1 ? 'Get started' : 'Next'),
+                    child: Text(_page >= _slides.length - 1 ? 'Comenzar' : 'Siguiente'),
                   ),
                 ],
               ),

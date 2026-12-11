@@ -57,7 +57,7 @@ class RecordTypePicker extends StatelessWidget {
         TextField(
           controller: searchController,
           decoration: const InputDecoration(
-            hintText: 'Search record types…',
+            hintText: 'Buscar tipos de registro…',
             prefixIcon: Icon(Icons.search),
           ),
           onChanged: onQueryChanged,
@@ -71,7 +71,7 @@ class RecordTypePicker extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(right: 8),
                 child: FilterChip(
-                  label: const Text('All'),
+                  label: const Text('Todos'),
                   selected: groupFilter == 'all',
                   onSelected: (_) => onGroupFilterChanged('all'),
                 ),
@@ -94,7 +94,7 @@ class RecordTypePicker extends StatelessWidget {
           child: kinds.isEmpty
               ? Center(
                   child: Text(
-                    'No matching types',
+                    'No hay tipos coincidentes',
                     style: theme.textTheme.bodyMedium?.copyWith(
                       color: theme.colorScheme.onSurfaceVariant,
                     ),

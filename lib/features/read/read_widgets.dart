@@ -15,9 +15,9 @@ class ReadEmptyState extends StatelessWidget {
   Widget build(BuildContext context) {
     return AppEmptyState(
       icon: Icons.sensors,
-      title: 'Ready to Scan',
+      title: 'Listo para escanear',
       subtitle:
-          'Your phone’s NFC radio is waiting. Tap below, then hold a tag flat against the back of the device.',
+          'El NFC del teléfono está listo. Pulsa abajo y acerca la etiqueta a la parte posterior del dispositivo.',
       pulse: true,
       hint: Container(
         padding: const EdgeInsets.all(12),
@@ -34,7 +34,7 @@ class ReadEmptyState extends StatelessWidget {
             const SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Tip: sensor is usually near the top camera area.',
+                'Consejo: el sensor suele estar cerca de la cámara superior.',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
@@ -44,7 +44,7 @@ class ReadEmptyState extends StatelessWidget {
       action: FilledButton.icon(
         onPressed: onScan,
         icon: const Icon(Icons.nfc),
-        label: const Text('Hold phone to tag'),
+        label: const Text('Acercar teléfono a la etiqueta'),
       ),
     );
   }
@@ -88,7 +88,7 @@ class ReadTagMetaCard extends StatelessWidget {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    (details.isWritable ?? false) ? 'Writable' : 'Read-Only',
+                    (details.isWritable ?? false) ? 'Grabable' : 'Solo lectura',
                     style: TextStyle(
                       color: (details.isWritable ?? false)
                           ? theme.colorScheme.tertiary
@@ -101,9 +101,9 @@ class ReadTagMetaCard extends StatelessWidget {
               ],
             ),
             const Divider(height: 24),
-            _metaRow('UID', details.uid ?? 'Unknown', theme),
-            _metaRow('Capacity', '${details.maxSize ?? 0} Bytes', theme),
-            _metaRow('Technologies', details.technologies.join(', '), theme),
+            _metaRow('UID', details.uid ?? 'Desconocido', theme),
+            _metaRow('Capacidad', '${details.maxSize ?? 0} Bytes', theme),
+            _metaRow('Tecnologías', details.technologies.join(', '), theme),
           ],
         ),
       ),
@@ -167,24 +167,24 @@ class ReadActionsBar extends StatelessWidget {
         OutlinedButton.icon(
           onPressed: details.records.isEmpty ? null : onClone,
           icon: const Icon(Icons.copy_all, size: 18),
-          label: const Text('Clone to Writer'),
+          label: const Text('Copiar al editor'),
         ),
         OutlinedButton.icon(
           onPressed: (details.isWritable ?? false) ? onErase : null,
           icon: const Icon(Icons.delete_outline, size: 18),
-          label: const Text('Erase'),
+          label: const Text('Borrar'),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
         ),
         OutlinedButton.icon(
           onPressed: onFormat,
           icon: const Icon(Icons.delete_sweep, size: 18),
-          label: const Text('Format'),
+          label: const Text('Formatear'),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.tertiary),
         ),
         OutlinedButton.icon(
           onPressed: (details.isWritable ?? false) ? onLock : null,
           icon: const Icon(Icons.lock, size: 18),
-          label: const Text('Lock'),
+          label: const Text('Bloquear'),
           style: OutlinedButton.styleFrom(foregroundColor: theme.colorScheme.error),
         ),
         OutlinedButton.icon(
@@ -196,7 +196,7 @@ class ReadActionsBar extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.code, size: 18),
-          label: const Text('Raw Hex'),
+          label: const Text('Hexadecimal bruto'),
         ),
       ],
     );
@@ -216,7 +216,7 @@ class ReadRawHexPanel extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Raw Data output:',
+          'Datos brutos:',
           style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(height: 8),
@@ -255,7 +255,7 @@ class ReadRecordsList extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 16.0),
         child: Center(
           child: Text(
-            'No records written to tag',
+            'La etiqueta no contiene registros',
             style: TextStyle(
               fontStyle: FontStyle.italic,
               color: theme.colorScheme.onSurfaceVariant,

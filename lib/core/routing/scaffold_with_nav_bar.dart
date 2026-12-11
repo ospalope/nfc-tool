@@ -64,32 +64,32 @@ class _ScaffoldWithNavBarState extends State<ScaffoldWithNavBar> {
           NavigationDestination(
             icon: Icon(Icons.home_outlined),
             selectedIcon: Icon(Icons.home),
-            label: 'Home',
+            label: 'Inicio',
           ),
           NavigationDestination(
             icon: Icon(Icons.sensors),
             selectedIcon: Icon(Icons.sensors),
-            label: 'Read',
+            label: 'Leer',
           ),
           NavigationDestination(
             icon: Icon(Icons.edit_outlined),
             selectedIcon: Icon(Icons.edit),
-            label: 'Write',
+            label: 'Escribir',
           ),
           NavigationDestination(
             icon: Icon(Icons.bolt_outlined),
             selectedIcon: Icon(Icons.bolt),
-            label: 'Tasks',
+            label: 'Tareas',
           ),
           NavigationDestination(
             icon: Icon(Icons.build_outlined),
             selectedIcon: Icon(Icons.build),
-            label: 'Tools',
+            label: 'Herramientas',
           ),
           NavigationDestination(
             icon: Icon(Icons.more_horiz),
             selectedIcon: Icon(Icons.more_horiz),
-            label: 'More',
+            label: 'Más',
           ),
         ],
       ),

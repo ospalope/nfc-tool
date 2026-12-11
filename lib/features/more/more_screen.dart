@@ -10,9 +10,9 @@ class MoreScreen extends ConsumerWidget {
 
   String _themeLabel(ThemeMode mode) {
     return switch (mode) {
-      ThemeMode.system => 'System',
-      ThemeMode.light => 'Light',
-      ThemeMode.dark => 'Dark',
+      ThemeMode.system => 'Sistema',
+      ThemeMode.light => 'Claro',
+      ThemeMode.dark => 'Oscuro',
     };
   }
 
@@ -30,66 +30,66 @@ class MoreScreen extends ConsumerWidget {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('More'),
+        title: const Text('Más'),
       ),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
           const AppSectionHeader(
-            title: 'Appearance',
-            subtitle: 'Tap theme to cycle · long-press for settings',
+            title: 'Apariencia',
+            subtitle: 'Toca para cambiar el tema · mantén pulsado para configurar',
           ),
           AppSettingsGroup(
             children: [
               AppSettingsTile(
                 icon: _themeIcon(themeMode),
-                title: 'Theme',
+                title: 'Tema',
                 subtitle: _themeLabel(themeMode),
                 onTap: () => ref.read(settingsProvider.notifier).cycleThemeMode(),
                 onLongPress: () => context.push('/settings'),
               ),
             ],
           ),
-          const AppSectionHeader(title: 'Library'),
+          const AppSectionHeader(title: 'Biblioteca'),
           AppSettingsGroup(
             children: [
               AppSettingsTile(
                 icon: Icons.style_outlined,
-                title: 'Templates',
-                subtitle: 'Saved NDEF payloads',
+                title: 'Plantillas',
+                subtitle: 'Datos NDEF guardados',
                 onTap: () => context.push('/templates'),
               ),
               AppSettingsTile(
                 icon: Icons.history,
-                title: 'History',
-                subtitle: 'Read / write / task logs + CSV',
+                title: 'Historial',
+                subtitle: 'Registros de lectura, escritura y tareas + CSV',
                 onTap: () => context.push('/history'),
               ),
             ],
           ),
-          const AppSectionHeader(title: 'App'),
+          const AppSectionHeader(title: 'Aplicación'),
           AppSettingsGroup(
             children: [
               AppSettingsTile(
                 icon: Icons.settings_outlined,
-                title: 'Settings',
-                subtitle: 'Backup & reset',
+                title: 'Configuración',
+                subtitle: 'Copia de seguridad y restablecimiento',
                 onTap: () => context.push('/settings'),
               ),
               AppSettingsTile(
                 icon: Icons.bug_report_outlined,
-                title: 'Debug Console',
-                subtitle: 'NFC / APDU / platform logs',
+                title: 'Consola de depuración',
+                subtitle: 'Registros NFC, APDU y del sistema',
                 onTap: () => context.push('/debug'),
               ),
               AppSettingsTile(
                 icon: Icons.info_outline,
-                title: 'About & Licenses',
+                title: 'Acerca de y licencias',
                 onTap: () => context.push('/about'),
               ),
               AppSettingsTile(
                 icon: Icons.school_outlined,
-                title: 'Show onboarding again',
+                title: 'Mostrar introducción nuevamente',
                 onTap: () => context.go('/onboarding'),
               ),
             ],

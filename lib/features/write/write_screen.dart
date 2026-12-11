@@ -70,22 +70,22 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Save as Template'),
+        title: const Text('Guardar como plantilla'),
         content: TextField(
           controller: nameController,
           decoration: const InputDecoration(
-            hintText: 'Template name',
+            hintText: 'Nombre de plantilla',
           ),
           autofocus: true,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Cancel'),
+            child: const Text('Cancelar'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Save'),
+            child: const Text('Guardar'),
           ),
         ],
       ),
@@ -110,8 +110,8 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
 
     final success = await showNfcSession<bool>(
       context: context,
-      title: 'Ready to Write',
-      message: 'Place your tag near the back of your phone.',
+      title: 'Listo para escribir',
+      message: 'Acerca la etiqueta a la parte posterior del teléfono.',
       mode: NfcDialogMode.write,
       records: _records,
     );
@@ -176,13 +176,13 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(widget.template != null ? 'Edit Template: ${widget.template!.name}' : 'Compose NFC Tag',
+        title: Text(widget.template != null ? 'Editar plantilla: ${widget.template!.name}' : 'Preparar etiqueta NFC',
             style: const TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           if (_records.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.save_outlined),
-              tooltip: 'Save as Template',
+              tooltip: 'Guardar como plantilla',
               onPressed: _saveAsTemplate,
             ),
         ],
@@ -190,14 +190,14 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
       body: _records.isEmpty
           ? AppEmptyState(
               icon: Icons.nfc,
-              title: 'Compose a Tag',
+              title: 'Preparar etiqueta',
               subtitle:
                   'Add Text, URLs, Wi‑Fi, vCard, tasks, and more. Drag to reorder before writing.',
               pulse: true,
               action: FilledButton.icon(
                 onPressed: _addRecord,
                 icon: const Icon(Icons.add),
-                label: const Text('Add Record'),
+                label: const Text('Añadir registro'),
               ),
             )
           : Column(
@@ -290,7 +290,7 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
                         child: OutlinedButton.icon(
                           onPressed: _addRecord,
                           icon: const Icon(Icons.add),
-                          label: const Text('Add Record'),
+                          label: const Text('Añadir registro'),
                           style: OutlinedButton.styleFrom(
                             padding: const EdgeInsets.symmetric(vertical: 16),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
@@ -302,7 +302,7 @@ class _WriteScreenState extends ConsumerState<WriteScreen> {
                         child: ElevatedButton.icon(
                           onPressed: _writeToTag,
                           icon: const Icon(Icons.nfc),
-                          label: const Text('Write Tag'),
+                          label: const Text('Grabar etiqueta'),
                           style: ElevatedButton.styleFrom(
                             backgroundColor: theme.colorScheme.primary,
                             foregroundColor: theme.colorScheme.onPrimary,

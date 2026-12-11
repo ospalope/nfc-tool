@@ -20,7 +20,7 @@ class SettingsScreen extends ConsumerWidget {
       );
     } catch (e) {
       if (context.mounted) {
-        showAppSnack(context, 'Backup failed: $e', isError: true);
+        showAppSnack(context, 'Error al crear la copia: $e', isError: true);
       }
     }
   }
@@ -30,13 +30,13 @@ class SettingsScreen extends ConsumerWidget {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Import Backup'),
+        title: const Text('Importar copia de seguridad'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Text(
-              'Paste the JSON backup string below to import templates.',
+              'Pega el contenido JSON de la copia para importar las plantillas.',
               style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant),
             ),
             const SizedBox(height: 12),
@@ -50,8 +50,8 @@ class SettingsScreen extends ConsumerWidget {
           ],
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancel')),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Import')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Cancelar')),
+          FilledButton(onPressed: () => Navigator.pop(context, true), child: const Text('Importar')),
         ],
       ),
     );
@@ -62,7 +62,7 @@ class SettingsScreen extends ConsumerWidget {
       if (context.mounted) {
         showAppSnack(
           context,
-          success ? 'Backup restored successfully' : 'Invalid backup JSON format',
+          success ? 'Copia restaurada correctamente' : 'Formato JSON de copia no válido',
           isError: !success,
         );
       }
@@ -72,10 +72,10 @@ class SettingsScreen extends ConsumerWidget {
   void _resetApp(BuildContext context, WidgetRef ref) async {
     final confirm = await confirmAppAction(
       context,
-      title: 'Reset Application?',
+      title: '¿Restablecer la aplicación?',
       message:
-          'This will delete all saved templates, history records, and configurations. This is permanent!',
-      confirmLabel: 'Reset Everything',
+          'Se eliminarán todas las plantillas, el historial y la configuración. ¡Esta acción es irreversible!',
+      confirmLabel: 'Restablecer todo',
       destructive: true,
     );
 
@@ -83,7 +83,7 @@ class SettingsScreen extends ConsumerWidget {
       await ref.read(templatesProvider.notifier).clearAll();
       await ref.read(historyProvider.notifier).clearAll();
       if (context.mounted) {
-        showAppSnack(context, 'App database cleared');
+        showAppSnack(context, 'Base de datos de la aplicación borrada');
       }
     }
   }
@@ -94,11 +94,11 @@ class SettingsScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: const Text('Configuración')),
       body: ListView(
         padding: const EdgeInsets.only(bottom: 24),
         children: [
-          const AppSectionHeader(title: 'Appearance'),
+          const AppSectionHeader(title: 'Apariencia'),
           AppSettingsGroup(
             children: [
               Padding(
@@ -106,10 +106,10 @@ class SettingsScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Theme', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
+                    Text('Tema', style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600)),
                     const SizedBox(height: 4),
                     Text(
-                      'Light, dark, or follow system',
+                      'Claro, oscuro o según el sistema',
                       style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
                     ),
                     const SizedBox(height: 12),
@@ -117,9 +117,9 @@ class SettingsScreen extends ConsumerWidget {
                       width: double.infinity,
                       child: SegmentedButton<ThemeMode>(
                         segments: const [
-                          ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto), label: Text('System')),
-                          ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text('Light')),
-                          ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text('Dark')),
+                          ButtonSegment(value: ThemeMode.system, icon: Icon(Icons.brightness_auto), label: Text('Sistema')),
+                          ButtonSegment(value: ThemeMode.light, icon: Icon(Icons.light_mode), label: Text('Claro')),
+                          ButtonSegment(value: ThemeMode.dark, icon: Icon(Icons.dark_mode), label: Text('Oscuro')),
                         ],
                         selected: {themeMode},
                         onSelectionChanged: (set) {
@@ -132,30 +132,30 @@ class SettingsScreen extends ConsumerWidget {
               ),
             ],
           ),
-          const AppSectionHeader(title: 'Backup & Restore'),
+          const AppSectionHeader(title: 'Copia y restauración'),
           AppSettingsGroup(
             children: [
               AppSettingsTile(
                 icon: Icons.cloud_upload_outlined,
-                title: 'Export Templates Backup',
-                subtitle: 'Share backup JSON file',
+                title: 'Exportar copia de plantillas',
+                subtitle: 'Compartir archivo JSON de respaldo',
                 onTap: () => _exportBackup(context, ref),
               ),
               AppSettingsTile(
                 icon: Icons.cloud_download_outlined,
-                title: 'Import Backup',
-                subtitle: 'Restore from backup JSON string',
+                title: 'Importar copia de seguridad',
+                subtitle: 'Restaurar desde contenido JSON',
                 onTap: () => _importBackup(context, ref),
               ),
             ],
           ),
-          const AppSectionHeader(title: 'Database'),
+          const AppSectionHeader(title: 'Base de datos'),
           AppSettingsGroup(
             children: [
               AppSettingsTile(
                 icon: Icons.delete_forever_outlined,
-                title: 'Reset App Data',
-                subtitle: 'Delete templates, logs, and settings cache',
+                title: 'Borrar datos de la aplicación',
+                subtitle: 'Eliminar plantillas, registros y caché de configuración',
                 destructive: true,
                 onTap: () => _resetApp(context, ref),
               ),

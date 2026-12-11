@@ -14,7 +14,7 @@ class TasksScreen extends ConsumerWidget {
     final grouped = ref.watch(groupedTasksProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Tasks')),
+      appBar: AppBar(title: const Text('Tareas')),
       body: Column(
         children: [
           const TaskSearchField(),

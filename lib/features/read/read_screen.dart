@@ -37,7 +37,7 @@ class _ReadScreenState extends ConsumerState<ReadScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Read NFC Tag', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text('Leer etiqueta NFC', style: TextStyle(fontWeight: FontWeight.bold)),
         actions: [
           if (details != null)
             IconButton(

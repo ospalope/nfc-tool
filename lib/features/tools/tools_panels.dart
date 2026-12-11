@@ -77,23 +77,23 @@ class CloneCard extends ConsumerWidget {
   Future<void> _infiniteCopy(BuildContext context, WidgetRef ref) async {
     final source = await showNfcSession<NfcTagDetails>(
       context: context,
-      title: 'Infinite Copy — Source',
-      message: 'Tap SOURCE tag once.',
+      title: 'Copia múltiple — origen',
+      message: 'Acerca una vez la etiqueta de ORIGEN.',
       mode: NfcDialogMode.read,
     );
     if (source == null || !context.mounted) return;
     if (source.records.isEmpty) {
-      showAppSnack(context, 'Source has no NDEF records', isError: true);
+      showAppSnack(context, 'El origen no contiene registros NDEF', isError: true);
       return;
     }
     await showDialog(
       context: context,
       barrierDismissible: false,
       builder: (_) => BatchWriteDialog(
-        title: 'Infinite Copy',
+        title: 'Copia múltiple',
         subtitle: 'Source: ${source.uid ?? 'unknown'}',
         records: source.records,
-        finishLabel: 'Stop',
+        finishLabel: 'Detener',
         showRetry: false,
         onWritten: (uid, n) {
           ref.read(historyProvider.notifier).addRecord(
@@ -115,15 +115,15 @@ class CloneCard extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final busy = ref.watch(toolsProvider.select((s) => s.busy));
     return ToolCard(
-      title: 'Clone',
+      title: 'Copiar',
       icon: Icons.all_inclusive,
       accent: const Color(0xFF0EA5E9),
       children: [
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.copy_all),
-          title: const Text('Infinite Copy'),
-          subtitle: const Text('Clone source NDEF onto many tags'),
+          title: const Text('Copia múltiple'),
+          subtitle: const Text('Copiar el NDEF de origen a varias etiquetas'),
           trailing: const Icon(Icons.chevron_right),
           onTap: busy ? null : () => _infiniteCopy(context, ref),
         ),
@@ -207,10 +207,10 @@ class UltralightMemoryPanel extends ConsumerWidget {
   Future<void> _writeDumpBack(BuildContext context, WidgetRef ref) async {
     final confirm = await confirmAppAction(
       context,
-      title: 'Write memory dump?',
+      title: '¿Grabar volcado de memoria?',
       message:
-          'Writes bytes starting at page 4 (skips UID/lock). Wrong data can brick the tag.',
-      confirmLabel: 'Write',
+          'Escribe bytes desde la página 4 (omite UID y bloqueo). Los datos incorrectos pueden inutilizar la etiqueta.',
+      confirmLabel: 'Escribir',
       destructive: true,
     );
     if (!confirm) return;
@@ -225,7 +225,7 @@ class UltralightMemoryPanel extends ConsumerWidget {
     final notifier = ref.read(toolsProvider.notifier);
 
     return ToolCard(
-      title: 'Ultralight / NTAG Memory',
+      title: 'Memoria Ultralight / NTAG',
       icon: Icons.memory,
       accent: const Color(0xFF6366F1),
       children: [
@@ -239,12 +239,12 @@ class UltralightMemoryPanel extends ConsumerWidget {
                           report: (msg, {isError = false}) =>
                               _report(context, msg, isError: isError),
                         ),
-                child: const Text('Read dump'),
+                child: const Text('Leer volcado'),
               ),
             ),
             const SizedBox(width: 8),
             IconButton.filledTonal(
-              tooltip: state.gridView ? 'Text view' : 'Grid view',
+              tooltip: state.gridView ? 'Vista de texto' : 'Vista de cuadrícula',
               onPressed: notifier.toggleGridView,
               icon: Icon(state.gridView ? Icons.view_list : Icons.grid_view),
             ),
@@ -268,21 +268,21 @@ class UltralightMemoryPanel extends ConsumerWidget {
                 onPressed: () => notifier.exportBin(
                   report: (msg, {isError = false}) => _report(context, msg, isError: isError),
                 ),
-                child: const Text('Export .bin'),
+                child: const Text('Exportar .bin'),
               ),
               TextButton(
                 onPressed: () => notifier.importBin(
                   report: (msg, {isError = false}) => _report(context, msg, isError: isError),
                 ),
-                child: const Text('Import .bin'),
+                child: const Text('Importar .bin'),
               ),
               TextButton(
                 onPressed: state.busy ? null : () => _writeDumpBack(context, ref),
-                child: const Text('Write dump'),
+                child: const Text('Grabar volcado'),
               ),
               TextButton(
                 onPressed: () => shareAppText(state.memoryHex ?? ''),
-                child: const Text('Share text'),
+                child: const Text('Compartir texto'),
               ),
             ],
           ),
@@ -304,19 +304,19 @@ class TransceivePanel extends ConsumerWidget {
     final notifier = ref.read(toolsProvider.notifier);
 
     return ToolCard(
-      title: 'Advanced Transceive',
+      title: 'Transmisión avanzada',
       icon: Icons.terminal,
       accent: const Color(0xFF059669),
       children: [
         HexField(
           controller: controller,
-          label: 'Hex command',
+          label: 'Comando hexadecimal',
           hint: '30 00',
         ),
         kToolsFieldGap,
         FilledButton(
           onPressed: state.busy ? null : () => notifier.transceive(controller.text),
-          child: const Text('Transceive'),
+          child: const Text('Transmitir y recibir'),
         ),
         if (state.txLog != null) ...[
           const SizedBox(height: 8),
@@ -352,15 +352,15 @@ class ClassicPanel extends ConsumerWidget {
     if (bytes == null || bytes.isEmpty) return;
     if (!context.mounted) return;
     if (bytes.length % 16 != 0) {
-      showAppSnack(context, 'Classic dump must be multiple of 16 bytes', isError: true);
+      showAppSnack(context, 'El volcado Classic debe ser múltiplo de 16 bytes', isError: true);
       return;
     }
     final confirm = await confirmAppAction(
       context,
-      title: 'Write Classic dump?',
+      title: '¿Grabar volcado Classic?',
       message:
           'Will write ${bytes.length ~/ 16} blocks starting sector 0 with current key. Continue?',
-      confirmLabel: 'Write',
+      confirmLabel: 'Escribir',
       destructive: true,
     );
     if (!confirm) return;
@@ -383,13 +383,13 @@ class ClassicPanel extends ConsumerWidget {
       children: [
         HexField(
           controller: keyController,
-          label: 'Key (6 bytes)',
+          label: 'Clave (6 bytes)',
           maxBytes: 6,
         ),
         kToolsFieldGap,
         OutlinedButton(
           onPressed: state.busy ? null : () => notifier.classicDump(keyController.text),
-          child: const Text('Dump all sectors'),
+          child: const Text('Leer todos los sectores'),
         ),
         if (state.classicInfo != null)
           Padding(
@@ -415,7 +415,7 @@ class ClassicPanel extends ConsumerWidget {
             const SizedBox(width: 8),
             Expanded(
               child: AppLabeledField(
-                label: 'Block',
+                label: 'Bloque',
                 padding: EdgeInsets.zero,
                 child: TextField(
                   controller: blockController,
@@ -446,17 +446,17 @@ class ClassicPanel extends ConsumerWidget {
                         blockText: blockController.text,
                         report: (msg, {isError = false}) => _report(context, msg, isError: isError),
                       ),
-              child: const Text('Write block'),
+              child: const Text('Grabar bloque'),
             ),
             OutlinedButton(
               onPressed: () => notifier.classicExportBin(
                 report: (msg, {isError = false}) => _report(context, msg, isError: isError),
               ),
-              child: const Text('Export .bin'),
+              child: const Text('Exportar .bin'),
             ),
             OutlinedButton(
               onPressed: state.busy ? null : () => _classicImportBinWrite(context, ref),
-              child: const Text('Import & write'),
+              child: const Text('Importar y grabar'),
             ),
           ],
         ),
@@ -491,7 +491,7 @@ class PasswordPanel extends ConsumerWidget {
     final notifier = ref.read(toolsProvider.notifier);
 
     return ToolCard(
-      title: 'Ultralight EV1 Password',
+      title: 'Contraseña Ultralight EV1',
       icon: Icons.lock_outline,
       accent: const Color(0xFFDC2626),
       children: [
@@ -549,7 +549,7 @@ class PasswordPanel extends ConsumerWidget {
                         packPageText: packPageController.text,
                         report: (msg, {isError = false}) => _report(context, msg, isError: isError),
                       ),
-              child: const Text('Set PWD'),
+              child: const Text('Establecer PWD'),
             ),
             OutlinedButton(
               onPressed: state.busy
@@ -561,13 +561,13 @@ class PasswordPanel extends ConsumerWidget {
                         packPageText: packPageController.text,
                         report: (msg, {isError = false}) => _report(context, msg, isError: isError),
                       ),
-              child: const Text('Unset PWD'),
+              child: const Text('Quitar PWD'),
             ),
           ],
         ),
         const SizedBox(height: 12),
         Text(
-          'Wrong page numbers can permanently lock the tag. Confirm chip datasheet values first.',
+          'Las páginas incorrectas pueden bloquear permanentemente la etiqueta. Verifica primero la ficha técnica del chip.',
           style: TextStyle(
             fontSize: 12,
             color: Theme.of(context).colorScheme.error,

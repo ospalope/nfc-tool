@@ -129,7 +129,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                               ),
                               const SizedBox(height: 14),
                               Text(
-                                'Hold. Scan. Decide.',
+                                'Acerca. Escanea. Decide.',
                                 style: theme.textTheme.headlineSmall?.copyWith(
                                   fontWeight: FontWeight.w600,
                                   letterSpacing: -0.3,
@@ -161,7 +161,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                     child: FilledButton.icon(
                                       onPressed: () => actions.triggerRead(context),
                                       icon: const Icon(Icons.sensors),
-                                      label: const Text('Read'),
+                                      label: const Text('Leer'),
                                       style: FilledButton.styleFrom(
                                         backgroundColor: signal,
                                         foregroundColor: isDark
@@ -176,7 +176,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                                     child: FilledButton.tonalIcon(
                                       onPressed: () => context.push('/write'),
                                       icon: const Icon(Icons.edit_outlined),
-                                      label: const Text('Write'),
+                                      label: const Text('Escribir'),
                                       style: FilledButton.styleFrom(
                                         padding: const EdgeInsets.symmetric(vertical: 16),
                                       ),
@@ -197,7 +197,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(24, 8, 24, 8),
                 child: Text(
-                  'More',
+                  'Más',
                   style: theme.textTheme.titleMedium?.copyWith(
                     fontWeight: FontWeight.w700,
                     letterSpacing: -0.2,
@@ -211,32 +211,32 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                 children: [
                   HomeToolRow(
                     icon: Icons.copy_all_outlined,
-                    title: 'Copy tag',
-                    subtitle: 'Clone NDEF to another chip',
+                    title: 'Copiar etiqueta',
+                    subtitle: 'Copiar NDEF a otro chip',
                     onTap: () => actions.triggerCopyTag(context),
                     delay: const Duration(milliseconds: 80),
                     controller: _enter,
                   ),
                   HomeToolRow(
                     icon: Icons.qr_code_scanner_outlined,
-                    title: 'QR wizard',
-                    subtitle: 'Turn a code into an NFC write',
+                    title: 'Asistente QR',
+                    subtitle: 'Grabar un código QR en NFC',
                     onTap: () => context.push('/qr_wizard'),
                     delay: const Duration(milliseconds: 140),
                     controller: _enter,
                   ),
                   HomeToolRow(
                     icon: Icons.library_add_outlined,
-                    title: 'Batch write',
-                    subtitle: 'One template, many tags',
+                    title: 'Escritura por lotes',
+                    subtitle: 'Una plantilla, varias etiquetas',
                     onTap: () => actions.triggerBatchWrite(context),
                     delay: const Duration(milliseconds: 200),
                     controller: _enter,
                   ),
                   HomeToolRow(
                     icon: Icons.delete_outline,
-                    title: 'Erase',
-                    subtitle: 'Clear NDEF records on a writable tag',
+                    title: 'Borrar',
+                    subtitle: 'Borrar registros NDEF de una etiqueta grabable',
                     onTap: () => actions.triggerErase(context),
                     delay: const Duration(milliseconds: 260),
                     controller: _enter,
@@ -252,7 +252,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                   children: [
                     Expanded(
                       child: HomeLibraryLink(
-                        label: 'Templates',
+                        label: 'Plantillas',
                         value: '${templates.length}',
                         onTap: () => context.push('/templates'),
                       ),
@@ -260,7 +260,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen>
                     const SizedBox(width: 16),
                     Expanded(
                       child: HomeLibraryLink(
-                        label: 'History',
+                        label: 'Historial',
                         value: '${history.length}',
                         onTap: () => context.push('/history'),
                       ),
