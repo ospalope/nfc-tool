@@ -29,6 +29,17 @@ class _ReadScreenState extends ConsumerState<ReadScreen> {
   }
 
   @override
+  void didUpdateWidget(covariant ReadScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    final initial = widget.initialDetails;
+    if (initial != null && initial != oldWidget.initialDetails) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) ref.read(readProvider.notifier).setInitialDetails(initial);
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final readState = ref.watch(readProvider);

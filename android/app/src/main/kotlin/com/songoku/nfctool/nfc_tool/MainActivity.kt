@@ -37,11 +37,13 @@ import java.util.UUID
 class MainActivity : FlutterActivity() {
     companion object {
         private const val TAG = "NfcToolbox"
+        internal var pendingNfcSnapshot: Map<String, Any?>? = null
     }
 
     private val isDebuggable: Boolean
         get() = (applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
     private val channelName = "com.songoku.nfctool/platform"
+    private var nfcLaunchChannel: MethodChannel? = null
     private var torchOn = false
     private var tts: TextToSpeech? = null
     private var pendingResult: MethodChannel.Result? = null
@@ -51,6 +53,14 @@ class MainActivity : FlutterActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        nfcLaunchChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.songoku.nfctool/nfc_launch")
+        nfcLaunchChannel?.setMethodCallHandler { call, result ->
+            if (call.method == "takeTag") {
+                val snapshot = pendingNfcSnapshot
+                pendingNfcSnapshot = null
+                result.success(snapshot)
+            } else result.notImplemented()
+        }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, channelName)
             .setMethodCallHandler { call, result ->
                 if (isDebuggable) {
@@ -115,6 +125,13 @@ class MainActivity : FlutterActivity() {
                     else -> result.notImplemented()
                 }
             }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra("nfc_launch", false)) {
+            nfcLaunchChannel?.invokeMethod("tagAvailable", null)
+        }
     }
 
     @Deprecated("Deprecated in Java")
